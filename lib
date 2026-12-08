@@ -107,19 +107,19 @@ local EZ = {
 
 	HudRegistry = {};
 
-	FontColor = Color3.fromRGB(245, 248, 255);
-	MainColor = Color3.fromRGB(18, 20, 28);
-	BackgroundColor = Color3.fromRGB(12, 14, 22);
-	AccentColor = Color3.fromRGB(120, 180, 255);
-	OutlineColor = Color3.fromRGB(90, 110, 150);
-	RiskColor = Color3.fromRGB(255, 70, 90),
+	FontColor = Color3.fromRGB(250, 252, 255);
+	MainColor = Color3.fromRGB(22, 28, 42);
+	BackgroundColor = Color3.fromRGB(14, 18, 30);
+	AccentColor = Color3.fromRGB(140, 200, 255);
+	OutlineColor = Color3.fromRGB(160, 190, 255);
+	RiskColor = Color3.fromRGB(255, 90, 110),
 
 	Black = Color3.new(0, 0, 0);
 	Font = Enum.Font.RobotoMono,
 
-	-- Glassmorphism
-	GlassTransparency = 0.32;
-	GlassStrokeTransparency = 0.4;
+	-- Liquid glass (fully translucent)
+	GlassTransparency = 0.58;
+	GlassStrokeTransparency = 0.55;
 
 	OpenedFrames = {};
 	DependencyBoxes = {};
@@ -140,12 +140,12 @@ local EZ = {
 
 	Background = {
 		Enabled = true;
-		Color = Color3.fromRGB(8, 10, 18);
-		Transparency = 0.55;
-		Blur = 24;
-		Contrast = 0.05;
-		Saturation = -0.05;
-		Brightness = -0.02;
+		Color = Color3.fromRGB(6, 10, 22);
+		Transparency = 0.35;
+		Blur = 40;
+		Contrast = 0.08;
+		Saturation = -0.08;
+		Brightness = -0.04;
 	};
 
 	Events = {};
@@ -169,7 +169,7 @@ local EZ = {
 
 	NotificationStyle = {
 		BarSide = 'Bottom';
-		Transparency = 0.45;
+		Transparency = 0.55;
 		PositionX = 0.5;
 		PositionY = 0.6;
 		Clips = true;
@@ -179,7 +179,7 @@ local EZ = {
 		OverrideColor = nil;
 	};
 
-	KeybindMenuTransparency = 0.35;
+	KeybindMenuTransparency = 0.55;
 
 	TotalTabs = 0;
 	Visible = false;
@@ -1261,7 +1261,7 @@ do
 		local PickerFrameOuter = EZ:Create('Frame', {
 			Name = 'Color';
 			BackgroundColor3 = Color3.new(0, 0, 0);
-			BackgroundTransparency = 0.45;
+			BackgroundTransparency = 0.65;
 			BorderColor3 = Color3.new(0, 0, 0);
 			Position = UDim2.fromOffset(DisplayFrame.AbsolutePosition.X, DisplayFrame.AbsolutePosition.Y + 18),
 			Size = UDim2.fromOffset(230, Info.Transparency and 271 or 253);
@@ -1276,7 +1276,7 @@ do
 
 		local PickerFrameInner = EZ:Create('Frame', {
 			BackgroundColor3 = EZ.BackgroundColor;
-			BackgroundTransparency = EZ.GlassTransparency or 0.32;
+			BackgroundTransparency = EZ.GlassTransparency or 0.58;
 			BorderColor3 = EZ.OutlineColor;
 			BorderMode = Enum.BorderMode.Inset;
 			Size = UDim2.new(1, 0, 1, 0);
@@ -1286,7 +1286,7 @@ do
 
 		local Highlight = EZ:Create('Frame', {
 			BackgroundColor3 = EZ.AccentColor;
-			BackgroundTransparency = 0.15;
+			BackgroundTransparency = 0.25;
 			BorderSizePixel = 0;
 			Size = UDim2.new(1, 0, 0, 2);
 			ZIndex = 17;
@@ -2620,7 +2620,7 @@ do
 		local function CreateBaseButton(Button)
 			local Outer = EZ:Create('Frame', {
 				BackgroundColor3 = Color3.new(0, 0, 0);
-				BackgroundTransparency = 0.35;
+				BackgroundTransparency = 0.55;
 				BorderColor3 = Color3.new(0, 0, 0);
 				Size = UDim2.new(1, -4, 0, 20);
 				ZIndex = 5;
@@ -2628,7 +2628,7 @@ do
 
 			local Inner = EZ:Create('Frame', {
 				BackgroundColor3 = EZ.MainColor;
-				BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.32) - 0.1);
+				BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.58) - 0.1);
 				BorderColor3 = EZ.OutlineColor;
 				BorderMode = Enum.BorderMode.Inset;
 				Size = UDim2.new(1, 0, 1, 0);
@@ -2846,7 +2846,7 @@ do
 
 		local TextBoxOuter = EZ:Create('Frame', {
 			BackgroundColor3 = Color3.new(0, 0, 0);
-			BackgroundTransparency = 0.35;
+			BackgroundTransparency = 0.55;
 			BorderColor3 = Color3.new(0, 0, 0);
 			Size = UDim2.new(1, -4, 0, 20);
 			ZIndex = 5;
@@ -2855,7 +2855,7 @@ do
 
 		local TextBoxInner = EZ:Create('Frame', {
 			BackgroundColor3 = EZ.MainColor;
-			BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.32) - 0.1);
+			BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.58) - 0.1);
 			BorderColor3 = EZ.OutlineColor;
 			BorderMode = Enum.BorderMode.Inset;
 			Size = UDim2.new(1, 0, 1, 0);
@@ -3047,7 +3047,7 @@ do
 
 		local ToggleOuter = EZ:Create('Frame', {
 			BackgroundColor3 = Color3.new(0, 0, 0);
-			BackgroundTransparency = 0.25;
+			BackgroundTransparency = 0.45;
 			BorderColor3 = Color3.new(0, 0, 0);
 			Size = UDim2.new(0, 13, 0, 13);
 			ZIndex = 5;
@@ -3060,7 +3060,7 @@ do
 
 		local ToggleInner = EZ:Create('Frame', {
 			BackgroundColor3 = EZ.MainColor;
-			BackgroundTransparency = 0.12;
+			BackgroundTransparency = 0.35;
 			BorderColor3 = EZ.OutlineColor;
 			BorderMode = Enum.BorderMode.Inset;
 			Size = UDim2.new(1, 0, 1, 0);
@@ -3281,7 +3281,7 @@ do
 
 		local SliderOuter = EZ:Create('Frame', {
 			BackgroundColor3 = Color3.new(0, 0, 0);
-			BackgroundTransparency = 0.3;
+			BackgroundTransparency = 0.5;
 			BorderColor3 = Color3.new(0, 0, 0);
 
 			Size = UDim2.new(1,0,0,13);
@@ -3297,7 +3297,7 @@ do
 
 		local SliderInner = EZ:Create('Frame', {
 			BackgroundColor3 = EZ.MainColor;
-			BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.32) - 0.08);
+			BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.58) - 0.08);
 			BorderColor3 = EZ.OutlineColor;
 			BorderMode = Enum.BorderMode.Inset;
 			Size = UDim2.new(1, 0, 1, 0);
@@ -3655,7 +3655,7 @@ do
 
 		local DropdownOuter = EZ:Create('Frame', {
 			BackgroundColor3 = Color3.new(0, 0, 0);
-			BackgroundTransparency = 0.35;
+			BackgroundTransparency = 0.55;
 			BorderColor3 = Color3.new(0, 0, 0);
 			Size = UDim2.new(1, -4, 0, 20);
 			ZIndex = 5;
@@ -3668,7 +3668,7 @@ do
 
 		local DropdownInner = EZ:Create('Frame', {
 			BackgroundColor3 = EZ.MainColor;
-			BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.32) - 0.1);
+			BackgroundTransparency = math.max(0, (EZ.GlassTransparency or 0.58) - 0.1);
 			BorderColor3 = EZ.OutlineColor;
 			BorderMode = Enum.BorderMode.Inset;
 			Size = UDim2.new(1, 0, 1, 0);
@@ -3736,7 +3736,7 @@ do
 
 		local ListOuter = EZ:Create('Frame', {
 			BackgroundColor3 = Color3.new(0, 0, 0);
-			BackgroundTransparency = 0.4;
+			BackgroundTransparency = 0.6;
 			BorderColor3 = Color3.new(0, 0, 0);
 			ZIndex = 20;
 			Visible = false;
@@ -3761,7 +3761,7 @@ do
 
 		local ListInner = EZ:Create('Frame', {
 			BackgroundColor3 = EZ.MainColor;
-			BackgroundTransparency = EZ.GlassTransparency or 0.32;
+			BackgroundTransparency = EZ.GlassTransparency or 0.58;
 			BorderColor3 = EZ.OutlineColor;
 			BorderMode = Enum.BorderMode.Inset;
 			BorderSizePixel = 0;
@@ -4260,7 +4260,7 @@ do
 
 	local WatermarkOuter = EZ:Create('Frame', {
 		BackgroundColor3 = Color3.new(0, 0, 0);
-		BackgroundTransparency = 0.5;
+		BackgroundTransparency = 0.65;
 		BorderColor3 = Color3.new(0, 0, 0);
 		Position = UDim2.new(0, 100, 0, -25);
 		Size = UDim2.new(0, 213, 0, 20);
@@ -4271,7 +4271,7 @@ do
 
 	local WatermarkInner = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.MainColor;
-		BackgroundTransparency = EZ.GlassTransparency or 0.32;
+		BackgroundTransparency = EZ.GlassTransparency or 0.58;
 		BorderColor3 = EZ.AccentColor;
 		BorderMode = Enum.BorderMode.Inset;
 		Size = UDim2.new(1, 0, 1, 0);
@@ -4285,7 +4285,7 @@ do
 
 	local InnerFrame = EZ:Create('Frame', {
 		BackgroundColor3 = Color3.new(1, 1, 1);
-		BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.1;
+		BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.1;
 		BorderSizePixel = 0;
 		Position = UDim2.new(0, 1, 0, 1);
 		Size = UDim2.new(1, -2, 1, -2);
@@ -4337,7 +4337,7 @@ do
 
 	local KeybindInner = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.MainColor;
-		BackgroundTransparency = EZ.GlassTransparency or 0.32;
+		BackgroundTransparency = EZ.GlassTransparency or 0.58;
 		BorderColor3 = EZ.OutlineColor;
 		BorderMode = Enum.BorderMode.Inset;
 		Size = UDim2.new(1, 0, 1, 0);
@@ -4426,7 +4426,7 @@ function EZ:CreatePopout(Config)
 	local Outer = EZ:Create('Frame', {
 		AnchorPoint = Config.AnchorPoint or Vector2.zero;
 		BackgroundColor3 = Color3.new(0, 0, 0);
-		BackgroundTransparency = 0.5;
+		BackgroundTransparency = 0.65;
 		BorderSizePixel = 0;
 		Position = Config.Position;
 		Size = UDim2.fromOffset(Config.Size.X, Config.Size.Y);
@@ -4449,7 +4449,7 @@ function EZ:CreatePopout(Config)
 
 	local Inner = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.MainColor;
-		BackgroundTransparency = EZ.GlassTransparency or 0.32;
+		BackgroundTransparency = EZ.GlassTransparency or 0.58;
 		BorderColor3 = EZ.OutlineColor;
 		BorderMode = Enum.BorderMode.Inset;
 		Position = UDim2.new(0, 1, 0, 1);
@@ -4497,7 +4497,7 @@ function EZ:CreatePopout(Config)
 
 	local BodyOuter = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.BackgroundColor;
-		BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.08;
+		BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.08;
 		BorderColor3 = EZ.OutlineColor;
 		Position = UDim2.new(0, 8, 0, TopOffset);
 		Size = UDim2.new(1, -16, 1, HeightDelta);
@@ -4512,7 +4512,7 @@ function EZ:CreatePopout(Config)
 
 	local BodyInner = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.BackgroundColor;
-		BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.05;
+		BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.05;
 		BorderColor3 = Color3.new(0, 0, 0);
 		BorderMode = Enum.BorderMode.Inset;
 		Position = UDim2.new(0, 0, 0, 0);
@@ -4525,7 +4525,7 @@ function EZ:CreatePopout(Config)
 
 	local ContainerOuter = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.BackgroundColor;
-		BackgroundTransparency = EZ.GlassTransparency or 0.32;
+		BackgroundTransparency = EZ.GlassTransparency or 0.58;
 		BorderColor3 = EZ.OutlineColor;
 		Position = UDim2.new(0, 8, 0, 8);
 		Size = UDim2.new(1, -16, 1, -16);
@@ -5298,7 +5298,7 @@ function EZ:CreateWindow(...)
 	local Outer = EZ:Create('Frame', {
 		AnchorPoint = Config.AnchorPoint,
 		BackgroundColor3 = Color3.new(0, 0, 0);
-		BackgroundTransparency = 0.55;
+		BackgroundTransparency = 0.7;
 		BorderSizePixel = 0;
 		Position = Config.Position,
 		Size = Config.Size,
@@ -5330,7 +5330,7 @@ function EZ:CreateWindow(...)
 
 	local Inner = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.MainColor;
-		BackgroundTransparency = EZ.GlassTransparency or 0.32;
+		BackgroundTransparency = EZ.GlassTransparency or 0.58;
 		BorderColor3 = EZ.OutlineColor;
 		BorderMode = Enum.BorderMode.Inset;
 		Position = UDim2.new(0, 1, 0, 0);
@@ -5375,7 +5375,7 @@ function EZ:CreateWindow(...)
 
 	local MainSectionOuter = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.BackgroundColor;
-		BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.08;
+		BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.08;
 		BorderColor3 = EZ.OutlineColor;
 		Position = UDim2.new(0, 8, 0, 25);
 		Size = UDim2.new(1, -16, 1, -33);
@@ -5390,7 +5390,7 @@ function EZ:CreateWindow(...)
 
 	local MainSectionInner = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.BackgroundColor;
-		BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.05;
+		BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.05;
 		BorderColor3 = Color3.new(0, 0, 0);
 		BorderMode = Enum.BorderMode.Inset;
 		Position = UDim2.new(0, 0, 0, 0);
@@ -5438,7 +5438,7 @@ function EZ:CreateWindow(...)
 
 	local TabContainer = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.MainColor;
-		BackgroundTransparency = EZ.GlassTransparency or 0.32;
+		BackgroundTransparency = EZ.GlassTransparency or 0.58;
 		BorderColor3 = EZ.OutlineColor;
 		BorderSizePixel = 1;
 		Position = UDim2.new(0, 8, 0, 38);
@@ -5454,7 +5454,7 @@ function EZ:CreateWindow(...)
 
 	local TabContainerInner = EZ:Create('Frame', {
 		BackgroundColor3 = EZ.MainColor;
-		BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.06;
+		BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.06;
 		BorderColor3 = Color3.new(0, 0, 0);
 		Position = UDim2.new(0, 0, 0, 0);
 		Size = UDim2.new(1, 0, 1, 0);
@@ -5777,7 +5777,7 @@ function EZ:CreateWindow(...)
 
 			local BoxOuter = EZ:Create('Frame', {
 				BackgroundColor3 = EZ.BackgroundColor;
-				BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.1;
+				BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.1;
 				BorderColor3 = EZ.OutlineColor;
 				BorderMode = Enum.BorderMode.Inset;
 				Size = UDim2.new(1, 0, 0, 507 + 2);
@@ -5792,7 +5792,7 @@ function EZ:CreateWindow(...)
 
 			local BoxInner = EZ:Create('Frame', {
 				BackgroundColor3 = EZ.BackgroundColor;
-				BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.05;
+				BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.05;
 				BorderColor3 = Color3.new(0, 0, 0);
 
 				Size = UDim2.new(1, -2, 1, -2);
@@ -5807,7 +5807,7 @@ function EZ:CreateWindow(...)
 
 			local Highlight = EZ:Create('Frame', {
 				BackgroundColor3 = EZ.AccentColor;
-				BackgroundTransparency = 0.15;
+				BackgroundTransparency = 0.3;
 				BorderSizePixel = 0;
 				Size = UDim2.new(1, 0, 0, 2);
 				ZIndex = 5;
@@ -5887,7 +5887,7 @@ function EZ:CreateWindow(...)
 
 			local BoxOuter = EZ:Create('Frame', {
 				BackgroundColor3 = EZ.BackgroundColor;
-				BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.1;
+				BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.1;
 				BorderColor3 = EZ.OutlineColor;
 				BorderMode = Enum.BorderMode.Inset;
 				Size = UDim2.new(1, 0, 0, 0);
@@ -5902,7 +5902,7 @@ function EZ:CreateWindow(...)
 
 			local BoxInner = EZ:Create('Frame', {
 				BackgroundColor3 = EZ.BackgroundColor;
-				BackgroundTransparency = (EZ.GlassTransparency or 0.32) + 0.05;
+				BackgroundTransparency = (EZ.GlassTransparency or 0.58) + 0.05;
 				BorderColor3 = Color3.new(0, 0, 0);
 
 				Size = UDim2.new(1, -2, 1, -2);
